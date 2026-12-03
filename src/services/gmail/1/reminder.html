@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Reminder - Goal Genius</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #e53939, #c62828);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #ffffff;
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .match-info {
+            background: linear-gradient(135deg, #f5f5f5, #ffffff);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .teams {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 20px 0;
+        }
+
+        .vs {
+            color: #e53939;
+            margin: 0 15px;
+        }
+
+        .countdown {
+            background: #e53939;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 18px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #00ae58, #007a37);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #00ae58, #007a37);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            margin-top: 20px;
+        }
+
+        .footer {
+            background: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1>⚽ Match Starting Soon! ⚽</h1>
+        </div>
+        <div class="match-info">
+            <div class="teams">
+                <span>
+                    <%= match.homeTeam %>
+                </span>
+                <span class="vs">VS</span>
+                <span>
+                    <%= match.awayTeam %>
+                </span>
+            </div>
+            <div class="countdown">
+                🔥 Kicks off in 15 minutes! 🔥
+            </div>
+            <p><strong>📍 Location:</strong>
+                <%= match.location || 'Stadium TBA' %>
+            </p>
+            <p><strong>⏰ Time:</strong>
+                <%= match.startTime %>
+            </p>
+        </div>
+        <div class="content">
+            <p>Hello <strong>
+                    <%= name %>
+                </strong>,</p>
+            <p>Get ready for an exciting match! Here's our expert prediction:</p>
+
+            <div class="tip-box">
+                <strong>🎯 Today's VIP Tip:</strong><br>
+                <%= match.prediction || 'Both teams to score - YES' %><br>
+                    <strong>Odds: <%= match.odds || '1.85' %></strong>
+            </div>
+
+            <p>Don't miss out on this opportunity to win big!</p>
+            <a href="https://goalgenius.onrender.com/" class="btn">Get Full VIP Access →</a>
+        </div>
+        <div class="footer">
+            <p>&copy; <%= year %> Goal Genius. All rights reserved.</p>
+            <p>Stay updated with live scores and predictions on our platform.</p>
+        </div>
+    </div>
+</body>
+
+</html>
